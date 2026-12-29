@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desktop-overlays"
+version = "0.1.0"
+description = "Always-on-top PySide6 (Qt 6) desktop overlays: circular focus timer and privacy-first keystroke HUD."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.7",
+]
+
+[project.optional-dependencies]
+global-hook = ["keyboard>=0.13.5"]
+
+[project.scripts]
+desktop-overlays = "desktop_overlays.main:main"
+
+[tool.setuptools.packages.find]
+include = ["desktop_overlays*"]
